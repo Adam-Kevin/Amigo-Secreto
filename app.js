@@ -1,16 +1,31 @@
 let amigos = [];
 
 function adicionarAmigo(){
+    let resultado = document.getElementById('resultado');
+    resultado.innerHTML = '';
     let nome = document.getElementById('amigo').value;
     document.getElementById('amigo').value = '';
     if (nome === ''){
     alert ('digite um nome valido!');
     return;
 }   
-amigos.push(nome);
-let lista = document.getElementById('listaAmigos');
-lista.innerHTML = '';
-for (let i = 0; i < amigos.length; i++){
+if (amigos.includes(nome)){
+        alert ('Esse amigo já foi adicionado!');
+        return;
+    }
+    amigos.push(nome);
+    let lista = document.getElementById('listaAmigos');
+    lista.innerHTML = '';
+    for (let i = 0; i < amigos.length; i++){
     lista.innerHTML += "<li>" + amigos[i] + "</li>";
 }
+}
+function sortearAmigo() {
+    if (amigos.length < 2){
+        alert ('Adicione pelo menos 2 amigos para sortear!')
+        return;
+    }
+    let indice = Math.floor(Math.random() * amigos.length);
+        let nomeSorteado = amigos[indice];
+        document.getElementById('resultado').innerHTML = 'O amigo secreto é:' + nomeSorteado;
 }
